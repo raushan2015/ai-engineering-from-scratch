@@ -54,7 +54,7 @@ concurrency:
 
 jobs:
   prepare:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.SERVIX_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
     outputs:
@@ -81,7 +81,7 @@ jobs:
   translate:
     needs: prepare
     if: ${{ needs.prepare.outputs.lessons != '[]' }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.SERVIX_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 330
     permissions:
       contents: write
@@ -229,7 +229,7 @@ jobs:
   coverage:
     needs: translate
     if: ${{ !cancelled() && needs.translate.result != 'skipped' }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.SERVIX_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
     steps:
@@ -253,7 +253,7 @@ jobs:
     # are reused, so most runs load no model at all.
     needs: prepare
     if: ${{ needs.prepare.outputs.ui_langs != '[]' }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.SERVIX_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 60
     permissions:
       contents: write

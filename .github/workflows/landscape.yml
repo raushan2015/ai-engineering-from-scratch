@@ -25,7 +25,7 @@ concurrency:
 jobs:
   check:
     name: Check entries and logos
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name != 'pull_request' && vars.SERVIX_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
@@ -55,7 +55,7 @@ jobs:
 
   save-logos:
     name: Save linked logos (main only)
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name != 'pull_request' && vars.SERVIX_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     needs: check
     if: github.event_name == 'push'

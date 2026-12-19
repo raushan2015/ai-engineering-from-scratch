@@ -37,7 +37,7 @@ concurrency:
 
 jobs:
   generate:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.SERVIX_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 120
     steps:
       - name: Check for the API key
